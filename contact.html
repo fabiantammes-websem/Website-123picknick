@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact – 123Picknick</title>
+  <meta name="description" content="Neem contact op met 123Picknick. Boek jouw picknick arrangement of stel al je vragen — wij helpen je graag verder." />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧺</text></svg>" />
+  <style>
+    .succes-bericht {
+      display: none;
+      background: var(--groen-midden);
+      color: var(--wit);
+      border-radius: var(--radius);
+      padding: 1.2rem 1.5rem;
+      margin-bottom: 1.5rem;
+      font-weight: 600;
+    }
+
+    .whatsapp-knop {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.8rem;
+      background: #25D366;
+      color: var(--wit);
+      padding: 1rem 2rem;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 1.05rem;
+      transition: all 0.3s ease;
+      box-shadow: var(--schaduw);
+    }
+
+    .whatsapp-knop:hover {
+      background: #1ebe5d;
+      transform: translateY(-2px);
+      box-shadow: var(--schaduw-hover);
+    }
+
+    .openingstijden-tabel {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 0.8rem;
+    }
+
+    .openingstijden-tabel tr {
+      border-bottom: 1px solid var(--crème-donker);
+    }
+
+    .openingstijden-tabel td {
+      padding: 0.6rem 0;
+      font-size: 0.92rem;
+      color: var(--tekst-grijs);
+    }
+
+    .openingstijden-tabel td:last-child {
+      text-align: right;
+      font-weight: 600;
+      color: var(--groen-donker);
+    }
+
+    .openingstijden-tabel tr:last-child {
+      border-bottom: none;
+    }
+
+    .kaart-placeholder {
+      background: linear-gradient(135deg, var(--groen-donker), var(--groen-midden));
+      border-radius: var(--radius-groot);
+      height: 280px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 0.8rem;
+      color: var(--wit);
+      text-align: center;
+      margin-top: 2rem;
+    }
+
+    .kaart-placeholder span {
+      font-size: 3rem;
+    }
+
+    .kaart-placeholder p {
+      color: rgba(255,255,255,0.85);
+      font-size: 0.95rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVIGATIE -->
+  <nav class="nav nav--wit" id="nav">
+    <div class="container">
+      <div class="nav__inner">
+        <a href="index.html" class="nav__logo">
+          🧺 <span>123<span class="nav__logo-accent">Picknick</span></span>
+        </a>
+        <ul class="nav__links" id="navLinks">
+          <li class="nav__sluiten" id="navSluiten">✕</li>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="arrangementen.html">Arrangementen</a></li>
+          <li><a href="galerij.html">Galerij</a></li>
+          <li><a href="over-ons.html">Over Ons</a></li>
+          <li><a href="contact.html" class="actief nav__cta">Contact</a></li>
+        </ul>
+        <div class="nav__hamburger" id="navHamburger">
+          <span></span><span></span><span></span>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- PAGINA HERO -->
+  <section class="pagina-hero">
+    <div class="container">
+      <div class="breadcrumb">
+        <a href="index.html">Home</a>
+        <span>›</span>
+        <span>Contact</span>
+      </div>
+      <h1>Plan Jouw Picknick</h1>
+      <p>Vul het formulier in of neem direct contact op. Wij reageren altijd binnen 24 uur en helpen je graag jouw perfecte picknick samen te stellen.</p>
+    </div>
+  </section>
+
+  <!-- WHATSAPP CTA -->
+  <div style="background:var(--crème); padding:2rem 0; text-align:center; border-bottom:1px solid var(--crème-donker);">
+    <div class="container">
+      <p style="margin-bottom:1rem; font-size:1.05rem; color:var(--tekst-grijs);">Liever direct contact? Stuur ons een berichtje op WhatsApp!</p>
+      <a href="https://wa.me/31612345678" class="whatsapp-knop" target="_blank" rel="noopener">
+        💬 WhatsApp ons direct
+      </a>
+    </div>
+  </div>
+
+  <!-- CONTACT SECTIE -->
+  <section class="sectie">
+    <div class="container">
+      <div class="contact__grid">
+
+        <!-- CONTACT INFO -->
+        <div class="fade-in">
+          <span class="sectie-label">Contactgegevens</span>
+          <h2 style="margin-bottom:1.5rem;">Wij zijn er voor jou</h2>
+
+          <div class="contact__info">
+            <div class="contact__info-item">
+              <div class="contact__info-icoon">📞</div>
+              <div class="contact__info-tekst">
+                <h4>Telefoon</h4>
+                <p><a href="tel:+31612345678">+31 6 12 34 56 78</a></p>
+              </div>
+            </div>
+
+            <div class="contact__info-item">
+              <div class="contact__info-icoon">✉️</div>
+              <div class="contact__info-tekst">
+                <h4>E-mail</h4>
+                <p><a href="mailto:info@123picknick.nl">info@123picknick.nl</a></p>
+              </div>
+            </div>
+
+            <div class="contact__info-item">
+              <div class="contact__info-icoon">📍</div>
+              <div class="contact__info-tekst">
+                <h4>Werkgebied</h4>
+                <p>Amsterdam, Utrecht, Rotterdam, Den Haag, Haarlem &amp; Leiden</p>
+              </div>
+            </div>
+
+            <div class="contact__info-item">
+              <div class="contact__info-icoon">🕐</div>
+              <div class="contact__info-tekst">
+                <h4>Openingstijden</h4>
+                <table class="openingstijden-tabel">
+                  <tr><td>Maandag – Vrijdag</td><td>9:00 – 20:00</td></tr>
+                  <tr><td>Zaterdag</td><td>9:00 – 21:00</td></tr>
+                  <tr><td>Zondag</td><td>10:00 – 18:00</td></tr>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <div class="contact__social">
+            <h4>Volg ons</h4>
+            <div class="social-links">
+              <a href="#" title="Instagram">📸</a>
+              <a href="#" title="Facebook">📘</a>
+              <a href="#" title="WhatsApp">💬</a>
+              <a href="#" title="TikTok">🎵</a>
+            </div>
+          </div>
+
+          <div class="kaart-placeholder">
+            <span>📍</span>
+            <h4 style="color:var(--wit);">Actief in de Randstad</h4>
+            <p>Amsterdam • Utrecht • Rotterdam<br>Den Haag • Haarlem • Leiden</p>
+          </div>
+        </div>
+
+        <!-- FORMULIER -->
+        <div class="fade-in">
+          <div class="contact__formulier">
+            <span class="sectie-label">Boeking &amp; Vragen</span>
+            <h3 style="margin-bottom:1.5rem;">Stuur ons een bericht</h3>
+
+            <div class="succes-bericht" id="succesBericht">
+              ✅ Bedankt! Je bericht is verstuurd. Wij nemen binnen 24 uur contact op.
+            </div>
+
+            <form id="contactFormulier" novalidate>
+              <div class="formulier__rij">
+                <div class="formulier__groep">
+                  <label for="voornaam">Voornaam *</label>
+                  <input type="text" id="voornaam" name="voornaam" placeholder="Jouw voornaam" required />
+                </div>
+                <div class="formulier__groep">
+                  <label for="achternaam">Achternaam *</label>
+                  <input type="text" id="achternaam" name="achternaam" placeholder="Jouw achternaam" required />
+                </div>
+              </div>
+
+              <div class="formulier__rij">
+                <div class="formulier__groep">
+                  <label for="email">E-mailadres *</label>
+                  <input type="email" id="email" name="email" placeholder="jouw@email.nl" required />
+                </div>
+                <div class="formulier__groep">
+                  <label for="telefoon">Telefoonnummer</label>
+                  <input type="tel" id="telefoon" name="telefoon" placeholder="+31 6 12 34 56 78" />
+                </div>
+              </div>
+
+              <div class="formulier__groep">
+                <label for="arrangement">Gewenst arrangement *</label>
+                <select id="arrangement" name="arrangement" required>
+                  <option value="" disabled selected>Kies een arrangement...</option>
+                  <option value="starter">🌸 Starter (€69 / 2 pers.)</option>
+                  <option value="romantisch">💕 Romantisch (€119 / 2 pers.)</option>
+                  <option value="luxe">✨ Luxe (€179 / 2 pers.)</option>
+                  <option value="familie">👨‍👩‍👧‍👦 Familie Feest (€199 / 4–8 pers.)</option>
+                  <option value="zakelijk">💼 Zakelijk (op aanvraag)</option>
+                  <option value="maat">🎨 Volledig op maat</option>
+                </select>
+              </div>
+
+              <div class="formulier__rij">
+                <div class="formulier__groep">
+                  <label for="datum">Gewenste datum *</label>
+                  <input type="date" id="datum" name="datum" required />
+                </div>
+                <div class="formulier__groep">
+                  <label for="personen">Aantal personen *</label>
+                  <select id="personen" name="personen" required>
+                    <option value="" disabled selected>Selecteer...</option>
+                    <option value="2">2 personen</option>
+                    <option value="3-4">3 – 4 personen</option>
+                    <option value="5-8">5 – 8 personen</option>
+                    <option value="9-15">9 – 15 personen</option>
+                    <option value="16+">16+ personen</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="formulier__groep">
+                <label for="locatie">Gewenste locatie / stad</label>
+                <input type="text" id="locatie" name="locatie" placeholder="bv. Vondelpark Amsterdam" />
+              </div>
+
+              <div class="formulier__groep">
+                <label for="bericht">Jouw wensen &amp; vragen</label>
+                <textarea id="bericht" name="bericht" placeholder="Vertel ons over de gelegenheid, dieetwensen, extras die je wilt, of stel gewoon een vraag..."></textarea>
+              </div>
+
+              <div class="formulier__groep" style="flex-direction:row; align-items:flex-start; gap:0.6rem; margin-bottom:1.5rem;">
+                <input type="checkbox" id="akkoord" name="akkoord" style="width:auto; min-width:auto; margin-top:0.25rem;" required />
+                <label for="akkoord" style="font-weight:400; font-size:0.9rem; color:var(--tekst-grijs);">
+                  Ik ga akkoord met de <a href="#" style="color:var(--groen-midden); font-weight:600;">privacyverklaring</a> en <a href="#" style="color:var(--groen-midden); font-weight:600;">algemene voorwaarden</a>. *
+                </label>
+              </div>
+
+              <button type="submit" class="knop knop--primair" style="width:100%; justify-content:center; font-size:1.05rem; padding:1rem;">
+                🧺 Verstuur mijn aanvraag
+              </button>
+            </form>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- VERTROUWEN SECTIE -->
+  <section class="sectie sectie--crème">
+    <div class="container">
+      <div class="sectie-header fade-in">
+        <span class="sectie-label">Waarom kiezen voor ons</span>
+        <h2>Boek met vertrouwen</h2>
+      </div>
+
+      <div class="raster-4 fade-in">
+        <div style="text-align:center; padding:1.5rem;">
+          <div style="font-size:2.5rem; margin-bottom:0.8rem;">🔄</div>
+          <h4 style="margin-bottom:0.4rem;">Gratis omboeken</h4>
+          <p style="font-size:0.9rem;">Tot 24u van tevoren zonder kosten ombeken bij regen of andere onverwachte omstandigheden.</p>
+        </div>
+        <div style="text-align:center; padding:1.5rem;">
+          <div style="font-size:2.5rem; margin-bottom:0.8rem;">💳</div>
+          <h4 style="margin-bottom:0.4rem;">Veilig betalen</h4>
+          <p style="font-size:0.9rem;">Betaal veilig via iDEAL, creditcard of bankoverschrijving. Factuur op aanvraag.</p>
+        </div>
+        <div style="text-align:center; padding:1.5rem;">
+          <div style="font-size:2.5rem; margin-bottom:0.8rem;">💬</div>
+          <h4 style="margin-bottom:0.4rem;">Snelle respons</h4>
+          <p style="font-size:0.9rem;">Wij reageren altijd binnen 24 uur. Voor dringende vragen bel of WhatsApp ons direct.</p>
+        </div>
+        <div style="text-align:center; padding:1.5rem;">
+          <div style="font-size:2.5rem; margin-bottom:0.8rem;">⭐</div>
+          <h4 style="margin-bottom:0.4rem;">500+ reviews</h4>
+          <p style="font-size:0.9rem;">Meer dan 500 klanten gingen je voor — lees hun ervaringen op Google en Facebook.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div>
+          <span class="footer__logo">🧺 123<span class="footer__logo-accent">Picknick</span></span>
+          <p class="footer__beschrijving">Wij creëren onvergetelijke picknick momenten voor elke gelegenheid.</p>
+          <div class="social-links">
+            <a href="#" title="Instagram">📸</a>
+            <a href="#" title="Facebook">📘</a>
+            <a href="#" title="WhatsApp">💬</a>
+            <a href="#" title="TikTok">🎵</a>
+          </div>
+        </div>
+        <div>
+          <p class="footer__titel">Navigatie</p>
+          <ul class="footer__links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="arrangementen.html">Arrangementen</a></li>
+            <li><a href="galerij.html">Galerij</a></li>
+            <li><a href="over-ons.html">Over Ons</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer__titel">Arrangementen</p>
+          <ul class="footer__links">
+            <li><a href="arrangementen.html">Romantisch</a></li>
+            <li><a href="arrangementen.html">Familie &amp; Vrienden</a></li>
+            <li><a href="arrangementen.html">Luxe</a></li>
+            <li><a href="arrangementen.html">Zakelijk</a></li>
+            <li><a href="contact.html">Op maat</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer__titel">Contact</p>
+          <div class="footer__contact-item">📞 <a href="tel:+31612345678">+31 6 12 34 56 78</a></div>
+          <div class="footer__contact-item">✉️ <a href="mailto:info@123picknick.nl">info@123picknick.nl</a></div>
+          <div class="footer__contact-item">📍 Amsterdam, Nederland</div>
+          <div class="footer__contact-item">🕐 Ma–Za: 9:00 – 20:00</div>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <p class="footer__copyright">© 2026 123Picknick. Alle rechten voorbehouden.</p>
+        <div class="footer__bottom-links">
+          <a href="#">Privacybeleid</a>
+          <a href="#">Algemene Voorwaarden</a>
+          <a href="#">Cookies</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Nav scroll
+    const nav = document.getElementById('nav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('nav--wit', window.scrollY > 60);
+      nav.classList.toggle('nav--doorzichtig', window.scrollY <= 60);
+    });
+
+    // Hamburger
+    const hamburger = document.getElementById('navHamburger');
+    const navLinks = document.getElementById('navLinks');
+    const sluiten = document.getElementById('navSluiten');
+    hamburger.addEventListener('click', () => navLinks.classList.add('open'));
+    sluiten.addEventListener('click', () => navLinks.classList.remove('open'));
+
+    // Fade-in
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('zichtbaar');
+      });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+    // Formulier indienen (demo)
+    const formulier = document.getElementById('contactFormulier');
+    const succesBericht = document.getElementById('succesBericht');
+
+    // Minimum datum = vandaag
+    const datumInput = document.getElementById('datum');
+    const vandaag = new Date().toISOString().split('T')[0];
+    datumInput.setAttribute('min', vandaag);
+
+    formulier.addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      // Simpele validatie
+      const vereist = formulier.querySelectorAll('[required]');
+      let geldig = true;
+      vereist.forEach(veld => {
+        if (!veld.value || (veld.type === 'checkbox' && !veld.checked)) {
+          veld.style.borderColor = '#e74c3c';
+          geldig = false;
+        } else {
+          veld.style.borderColor = '';
+        }
+      });
+
+      if (geldig) {
+        succesBericht.style.display = 'block';
+        formulier.reset();
+        succesBericht.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        setTimeout(() => {
+          succesBericht.style.display = 'none';
+        }, 6000);
+      }
+    });
+  </script>
+
+</body>
+</html>

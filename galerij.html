@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Galerij – 123Picknick</title>
+  <meta name="description" content="Bekijk foto's van onze prachtige picknick arrangementen. Laat je inspireren door de mooiste momenten van 123Picknick." />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧺</text></svg>" />
+  <style>
+    /* Galerij filter knoppen */
+    .filter-balk {
+      display: flex;
+      gap: 0.8rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 3rem;
+    }
+
+    .filter-knop {
+      padding: 0.6rem 1.4rem;
+      border-radius: 50px;
+      border: 2px solid var(--crème-donker);
+      background: var(--wit);
+      color: var(--tekst-grijs);
+      font-family: 'Nunito', sans-serif;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .filter-knop:hover,
+    .filter-knop.actief {
+      background: var(--groen-donker);
+      border-color: var(--groen-donker);
+      color: var(--wit);
+    }
+
+    /* Masonry galerij stijl */
+    .galerij-masonry {
+      columns: 3;
+      column-gap: 1rem;
+    }
+
+    .galerij-masonry-item {
+      break-inside: avoid;
+      margin-bottom: 1rem;
+      position: relative;
+      overflow: hidden;
+      border-radius: var(--radius);
+      cursor: pointer;
+    }
+
+    .galerij-masonry-item img {
+      width: 100%;
+      display: block;
+      transition: transform 0.5s ease;
+    }
+
+    .galerij-masonry-item:hover img {
+      transform: scale(1.05);
+    }
+
+    .galerij-masonry-item__overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(45,90,39,0.85), transparent 60%);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      display: flex;
+      align-items: flex-end;
+      padding: 1.2rem;
+    }
+
+    .galerij-masonry-item:hover .galerij-masonry-item__overlay {
+      opacity: 1;
+    }
+
+    .galerij-masonry-item__overlay span {
+      color: var(--wit);
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    /* Lightbox */
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.92);
+      z-index: 2000;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox img {
+      max-width: 90vw;
+      max-height: 85vh;
+      object-fit: contain;
+      border-radius: var(--radius);
+    }
+
+    .lightbox__sluiten {
+      position: absolute;
+      top: 1.5rem;
+      right: 1.5rem;
+      color: var(--wit);
+      font-size: 2rem;
+      cursor: pointer;
+      background: rgba(255,255,255,0.15);
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.3s;
+    }
+
+    .lightbox__sluiten:hover {
+      background: rgba(255,255,255,0.3);
+    }
+
+    @media (max-width: 768px) {
+      .galerij-masonry { columns: 2; }
+    }
+
+    @media (max-width: 480px) {
+      .galerij-masonry { columns: 1; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVIGATIE -->
+  <nav class="nav nav--wit" id="nav">
+    <div class="container">
+      <div class="nav__inner">
+        <a href="index.html" class="nav__logo">
+          🧺 <span>123<span class="nav__logo-accent">Picknick</span></span>
+        </a>
+        <ul class="nav__links" id="navLinks">
+          <li class="nav__sluiten" id="navSluiten">✕</li>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="arrangementen.html">Arrangementen</a></li>
+          <li><a href="galerij.html" class="actief">Galerij</a></li>
+          <li><a href="over-ons.html">Over Ons</a></li>
+          <li><a href="contact.html" class="nav__cta">Contact</a></li>
+        </ul>
+        <div class="nav__hamburger" id="navHamburger">
+          <span></span><span></span><span></span>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- PAGINA HERO -->
+  <section class="pagina-hero">
+    <div class="container">
+      <div class="breadcrumb">
+        <a href="index.html">Home</a>
+        <span>›</span>
+        <span>Galerij</span>
+      </div>
+      <h1>Onze Galerij</h1>
+      <p>Laat je inspireren door de mooiste momenten die wij mochten verzorgen. Elk beeld vertelt een verhaal van geluk, liefde en gezelligheid.</p>
+    </div>
+  </section>
+
+  <!-- GALERIJ -->
+  <section class="sectie sectie--crème">
+    <div class="container">
+
+      <!-- Filter knoppen -->
+      <div class="filter-balk fade-in">
+        <button class="filter-knop actief" data-filter="all">Alles</button>
+        <button class="filter-knop" data-filter="romantisch">Romantisch</button>
+        <button class="filter-knop" data-filter="familie">Familie &amp; Vrienden</button>
+        <button class="filter-knop" data-filter="luxe">Luxe</button>
+        <button class="filter-knop" data-filter="zakelijk">Zakelijk</button>
+      </div>
+
+      <!-- Masonry galerij -->
+      <div class="galerij-masonry fade-in" id="galerijallerij">
+
+        <div class="galerij-masonry-item" data-cat="romantisch">
+          <img src="https://images.unsplash.com/photo-1611532736597-de2d4265fba3?w=600&q=80" alt="Romantische picknick bij zonsondergang" loading="lazy" />
+          <div class="galerij-masonry-item__overlay"><span>💕 Romantisch voor twee</span></div>
+        </div>
+
+        <div class="galerij-masonry-item" data-cat="familie">
+          <img src="https://images.unsplash.com/photo-1529543544282-ea669407fca3?w=600&q=80" alt="Familie picknick" loading="lazy" />
+          <div class="galerij-masonry-item__overlay"><span>👨‍👩‍👧‍👦 Zomerpicknick in het park</span></div>
+        </div>
+
+        <div class="galerij-masonry-item" data-cat="luxe">
+          <img src="https://images.unsplash.com/photo-1506354666786-959d6d497f1a?w=600&q=80" alt="Luxe picknick tafel opstelling" loading="lazy" />
+          <div class="galerij-masonry-item__overlay"><span>✨ Luxe tafelopstelling</span></div>
+        </div>
+
+        <div class="galerij-masonry-item" data-cat="romantisch">
+          <img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=600&q=80" alt="Romantisch diner buiten" loading="lazy" />
+          <div class="galerij-masonry-item__overlay"><span>💕 Champagne &amp; kaas</span></div>
+        </div>
+
+        <div class="galerij-masonry-item" data-cat="zakelijk">
+          <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=600&q=80" alt="Zakelijke picknick teambuilding" loading="lazy" />
+          <div class="galerij-masonry-item__overlay"><span>💼 Zakelijk teambuilding</span></div>
+        </div>
+
+        <div class="galerij-masonry-item" data-cat="luxe">
+          <img src="https://images.unsplash.com/photo-1467003909585-2f8a72700288?w=600&q=80" alt="Luxe eten opstelling" loading="lazy" />
+          <div class="galerij-masonry-item__overlay"><span>✨ Premium catering</span></div>
+        </div>
+
+        <div class="galerij-masonry-item" data-cat="familie">
+          <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=600&q=80" alt="Verse producten picknick" loading="lazy" />
+          <div class="galerij-masonry-item__overlay"><span>🌿 Verse lokale producten</span></div>
+        </div>
+
+        <div class="galerij-masonry-item" data-cat="romantisch">
+          <img src="https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?w=600&q=80" alt="Wijnarrangement picknick" loading="lazy" />
+          <div class="galerij-masonry-item__overlay"><span>🍷 Wijn bij zonsondergang</span></div>
+        </div>
+
+        <div class="galerij-masonry-item" data-cat="familie">
+          <img src="https://images.unsplash.com/photo-1476124369491-e7addf5db371?w=600&q=80" alt="Hapjes en snacks" loading="lazy" />
+          <div class="galerij-masonry-item__overlay"><span>🧁 Feestelijke hapjes</span></div>
+        </div>
+
+        <div class="galerij-masonry-item" data-cat="luxe">
+          <img src="https://images.unsplash.com/photo-1550583724-b2692b85b150?w=600&q=80" alt="Luxe champagne" loading="lazy" />
+          <div class="galerij-masonry-item__overlay"><span>🥂 Luxe champagne moment</span></div>
+        </div>
+
+        <div class="galerij-masonry-item" data-cat="zakelijk">
+          <img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=600&q=80" alt="Zakelijk event" loading="lazy" />
+          <div class="galerij-masonry-item__overlay"><span>💼 Bedrijfsevenement buiten</span></div>
+        </div>
+
+        <div class="galerij-masonry-item" data-cat="romantisch">
+          <img src="https://images.unsplash.com/photo-1473492201326-7c01dd2e596b?w=600&q=80" alt="Huwelijksaanzoek picknick" loading="lazy" />
+          <div class="galerij-masonry-item__overlay"><span>💍 Huwelijksaanzoek</span></div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- INSTAGRAM SECTIE -->
+  <section class="sectie">
+    <div class="container">
+      <div class="sectie-header fade-in">
+        <span class="sectie-label">Volg ons</span>
+        <h2>@123picknick op Instagram</h2>
+        <p>Deel jouw picknick moment met #123picknick en wie weet verschijnt jouw foto in onze galerij!</p>
+        <a href="#" class="knop knop--primair" style="margin-top:1rem; display:inline-flex;">📸 Volg ons op Instagram</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- LIGHTBOX -->
+  <div class="lightbox" id="lightbox">
+    <div class="lightbox__sluiten" id="lightboxSluiten">✕</div>
+    <img src="" alt="Foto uitvergroting" id="lightboxAfbeelding" />
+  </div>
+
+  <!-- CTA -->
+  <section class="cta-banner">
+    <div class="container">
+      <span class="sectie-label" style="color: var(--goud-licht);">Jouw foto hier?</span>
+      <h2>Plan jouw picknick vandaag!</h2>
+      <p>Laat jouw moment ook bijzonder zijn en maak herinneringen die je nooit vergeet.</p>
+      <div class="cta-banner__knoppen">
+        <a href="arrangementen.html" class="knop knop--primair">Kies je arrangement</a>
+        <a href="contact.html" class="knop knop--secondair">Neem contact op</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div>
+          <span class="footer__logo">🧺 123<span class="footer__logo-accent">Picknick</span></span>
+          <p class="footer__beschrijving">Wij creëren onvergetelijke picknick momenten voor elke gelegenheid.</p>
+          <div class="social-links">
+            <a href="#" title="Instagram">📸</a>
+            <a href="#" title="Facebook">📘</a>
+            <a href="#" title="WhatsApp">💬</a>
+            <a href="#" title="TikTok">🎵</a>
+          </div>
+        </div>
+        <div>
+          <p class="footer__titel">Navigatie</p>
+          <ul class="footer__links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="arrangementen.html">Arrangementen</a></li>
+            <li><a href="galerij.html">Galerij</a></li>
+            <li><a href="over-ons.html">Over Ons</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer__titel">Arrangementen</p>
+          <ul class="footer__links">
+            <li><a href="arrangementen.html">Romantisch</a></li>
+            <li><a href="arrangementen.html">Familie &amp; Vrienden</a></li>
+            <li><a href="arrangementen.html">Luxe</a></li>
+            <li><a href="arrangementen.html">Zakelijk</a></li>
+            <li><a href="contact.html">Op maat</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer__titel">Contact</p>
+          <div class="footer__contact-item">📞 <a href="tel:+31612345678">+31 6 12 34 56 78</a></div>
+          <div class="footer__contact-item">✉️ <a href="mailto:info@123picknick.nl">info@123picknick.nl</a></div>
+          <div class="footer__contact-item">📍 Amsterdam, Nederland</div>
+          <div class="footer__contact-item">🕐 Ma–Za: 9:00 – 20:00</div>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <p class="footer__copyright">© 2026 123Picknick. Alle rechten voorbehouden.</p>
+        <div class="footer__bottom-links">
+          <a href="#">Privacybeleid</a>
+          <a href="#">Algemene Voorwaarden</a>
+          <a href="#">Cookies</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Nav scroll
+    const nav = document.getElementById('nav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('nav--wit', window.scrollY > 60);
+      nav.classList.toggle('nav--doorzichtig', window.scrollY <= 60);
+    });
+
+    // Hamburger
+    const hamburger = document.getElementById('navHamburger');
+    const navLinks = document.getElementById('navLinks');
+    const sluiten = document.getElementById('navSluiten');
+    hamburger.addEventListener('click', () => navLinks.classList.add('open'));
+    sluiten.addEventListener('click', () => navLinks.classList.remove('open'));
+
+    // Fade-in
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('zichtbaar');
+      });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+    // Galerij filter
+    const filterKnoppen = document.querySelectorAll('.filter-knop');
+    const galerij Items = document.querySelectorAll('.galerij-masonry-item');
+
+    filterKnoppen.forEach(knop => {
+      knop.addEventListener('click', () => {
+        filterKnoppen.forEach(k => k.classList.remove('actief'));
+        knop.classList.add('actief');
+
+        const filter = knop.dataset.filter;
+        document.querySelectorAll('.galerij-masonry-item').forEach(item => {
+          if (filter === 'all' || item.dataset.cat === filter) {
+            item.style.display = 'block';
+          } else {
+            item.style.display = 'none';
+          }
+        });
+      });
+    });
+
+    // Lightbox
+    const lightbox = document.getElementById('lightbox');
+    const lightboxAfb = document.getElementById('lightboxAfbeelding');
+    const lightboxSluiten = document.getElementById('lightboxSluiten');
+
+    document.querySelectorAll('.galerij-masonry-item img').forEach(img => {
+      img.addEventListener('click', () => {
+        lightboxAfb.src = img.src;
+        lightboxAfb.alt = img.alt;
+        lightbox.classList.add('open');
+        document.body.style.overflow = 'hidden';
+      });
+    });
+
+    lightboxSluiten.addEventListener('click', () => {
+      lightbox.classList.remove('open');
+      document.body.style.overflow = '';
+    });
+
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox) {
+        lightbox.classList.remove('open');
+        document.body.style.overflow = '';
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        lightbox.classList.remove('open');
+        document.body.style.overflow = '';
+      }
+    });
+  </script>
+
+</body>
+</html>
